@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: f0c51f6c5da10a04f8d8e96c1831ac31
+guid: a0318276814c6ee4c80de4da07231711
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6193882640888317743
-    second: Gemini_Generated_Image_57p4yt57p4yt57p4-removebg-preview_0
+      213: 1785935673675328935
+    second: buttonsSprites_0
+  - first:
+      213: -3121852908756745200
+    second: buttonsSprites_1
+  - first:
+      213: -7200118336433729298
+    second: buttonsSprites_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +52,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -77,7 +83,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -115,23 +121,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gemini_Generated_Image_57p4yt57p4yt57p4-removebg-preview_0
+      name: buttonsSprites_0
       rect:
         serializedVersion: 2
-        x: 218
-        y: 11
-        width: 185
-        height: 398
+        x: 196
+        y: 249
+        width: 281
+        height: 92
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d8b4610e88ea0aa0800000000000000
-      internalID: -6193882640888317743
+      spriteID: 7adad1d680be8c810800000000000000
+      internalID: 1785935673675328935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttonsSprites_1
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 135
+        width: 281
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014c88cd153fca4d0800000000000000
+      internalID: -3121852908756745200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttonsSprites_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 36
+        width: 281
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee05718558a041c90800000000000000
+      internalID: -7200118336433729298
       vertices: []
       indices: 
       edges: []
@@ -140,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: b85cd4301f39ae74d8ddbff32d9c61e8
     internalID: 0
     vertices: []
     indices: 
@@ -148,9 +198,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":3.0},"gridSpriteSize":{"x":669.0,"y":124.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Gemini_Generated_Image_57p4yt57p4yt57p4-removebg-preview_0: -6193882640888317743
+      buttonsSprites_0: 1785935673675328935
+      buttonsSprites_1: -3121852908756745200
+      buttonsSprites_2: -7200118336433729298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

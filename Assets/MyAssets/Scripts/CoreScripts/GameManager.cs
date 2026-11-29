@@ -2,11 +2,23 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
-using System.Reflection.Metadata.Ecma335;
-using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("Choice Button Feedback")]
+    [SerializeField] private float clickDelay = 0.25f;
+    [SerializeField] private Button leftChoiceButton;
+    [SerializeField] private Button rightChoiceButton;
+    [SerializeField] private Sprite leftNormalSprite;
+    [SerializeField] private Sprite leftClickedSprite;
+    [SerializeField] private Sprite rightNormalSprite;
+    [SerializeField] private Sprite rightClickedSprite;
+
+    private bool isProcessing;
+    private Selectable.Transition leftChoiceTransition;
+    private Selectable.Transition rightChoiceTransition;
+
     public GameState currentState;
     public static GameManager Instance { get; private set;}
     public static event Action<EventCard> OnCardChanged;
@@ -14,12 +26,20 @@ public class GameManager : MonoBehaviour
     public static event Action<int, int, int, float> OnStatsChangeRequested;
     public static event Action OnStatsResetRequested;
 
+    
+
     public List<EventCard> eventList = new List<EventCard>();
-    private List<EventCard> pastEventList = new List<EventCard>(); 
+    private readonly HashSet<EventCard> pastEventList = new HashSet<EventCard>();
+    private WaitForSeconds choiceDelayWait;
     
 
     public CharacterAnimController sadFolk;
     public CharacterAnimController angryFolk;
+
+    private void Awake()
+    {
+        choiceDelayWait = new WaitForSeconds(Mathf.Max(0f, clickDelay));
+    }
     
  
 
@@ -29,14 +49,48 @@ public class GameManager : MonoBehaviour
         StartTheGame();
     }
 
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            OnStatsChangeRequested?.Invoke(5, 0, 0, 0);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            OnStatsChangeRequested?.Invoke(-5, 0, 0, 0);
+        }
+
+        
+
+        
+
+    }
+
     private void OnEnable()
     {
         ResourceManager.OnGameResult += HandleGameResult;
+        UIManager.SpaceKeyPressed +=SpaceKeyAction;
+        
     }
 
     private void OnDisable()
     {
         ResourceManager.OnGameResult -= HandleGameResult;
+        UIManager.SpaceKeyPressed -= SpaceKeyAction;
+        
+    }
+
+    private void SpaceKeyAction(bool isLeftChoice)
+    {
+        if (isLeftChoice)
+        {
+            OnLeftButtonAction();
+        }
+        else
+        {
+            OnRightButtonAction();
+        }
     }
 
     
@@ -86,10 +140,6 @@ public class GameManager : MonoBehaviour
         currentEvent = selectedCard;
         pastEventList.Add(currentEvent);
         OnCardChanged?.Invoke(currentEvent);
-        Debug.Log("Current Event Emotion: " + currentEvent.emotion.ToString() + "Current Event messageSource: " + currentEvent.messenger.ToString());
-        
-        
-        
     }
 
     
@@ -111,32 +161,91 @@ public class GameManager : MonoBehaviour
     
     public void OnLeftButtonAction()
     {
-        if (currentState == GameState.ended || currentEvent == null)
+        if (isProcessing || currentState == GameState.ended || currentEvent == null)
         {
             return;
         }
 
-        OnStatsChangeRequested?.Invoke(currentEvent.l_population, currentEvent.l_supply, currentEvent.l_motivation, currentEvent.l_rebellion);
-        if (currentState != GameState.ended)
-        {
-            SkipNextEvent();
-        }
-
+        UIManager.Instance?.LockButtons();
+        isProcessing = true;
+        StartCoroutine(ProcessChoice(leftChoiceButton, leftClickedSprite, leftNormalSprite, true));
     }
 
     public void OnRightButtonAction()
     {
-        if (currentState == GameState.ended || currentEvent == null)
+        if (isProcessing || currentState == GameState.ended || currentEvent == null)
         {
             return;
         }
 
-        OnStatsChangeRequested?.Invoke(currentEvent.r_population, currentEvent.r_supply, currentEvent.r_motivation, currentEvent.r_rebellion);
+        UIManager.Instance?.LockButtons();
+        isProcessing = true;
+        StartCoroutine(ProcessChoice(rightChoiceButton, rightClickedSprite, rightNormalSprite, false));
+    }
+
+    private IEnumerator ProcessChoice(Button selectedButton, Sprite clickedSprite, Sprite normalSprite, bool isLeftChoice)
+    {
+        leftChoiceTransition = leftChoiceButton != null ? leftChoiceButton.transition : Selectable.Transition.None;
+        rightChoiceTransition = rightChoiceButton != null ? rightChoiceButton.transition : Selectable.Transition.None;
+
+        SetButtonLocked(leftChoiceButton);
+        SetButtonLocked(rightChoiceButton);
+
+        if (selectedButton != null)
+        {
+            selectedButton.transition = Selectable.Transition.None;
+            selectedButton.image.sprite = clickedSprite != null ? clickedSprite : selectedButton.image.sprite;
+        }
+
+        yield return choiceDelayWait;
+
+        if (selectedButton != null)
+        {
+            selectedButton.image.sprite = normalSprite != null ? normalSprite : selectedButton.image.sprite;
+        }
+
+        if (isLeftChoice)
+        {
+            OnStatsChangeRequested?.Invoke(currentEvent.l_population, currentEvent.l_supply, currentEvent.l_motivation, currentEvent.l_rebellion);
+        }
+        else
+        {
+            OnStatsChangeRequested?.Invoke(currentEvent.r_population, currentEvent.r_supply, currentEvent.r_motivation, currentEvent.r_rebellion);
+        }
+
         if (currentState != GameState.ended)
         {
             SkipNextEvent();
         }
+    }
 
+    public void UnlockChoiceButtons()
+    {
+        RestoreButton(leftChoiceButton, leftChoiceTransition);
+        RestoreButton(rightChoiceButton, rightChoiceTransition);
+        isProcessing = false;
+    }
+
+    private void SetButtonLocked(Button button)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        button.transition = Selectable.Transition.None;
+        button.interactable = false;
+    }
+
+    private void RestoreButton(Button button, Selectable.Transition originalTransition)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        button.transition = originalTransition;
+        button.interactable = true;
     }
     
    
@@ -163,18 +272,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            OnStatsChangeRequested?.Invoke(5, 0, 0, 0);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            OnStatsChangeRequested?.Invoke(-5, 0, 0, 0);
-        }
-    }
+    
 
 
     public void StartTheGame()

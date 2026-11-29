@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Resources;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,27 +30,78 @@ public class UIManager : MonoBehaviour
     private EventCard currentEvent;
     private Coroutine cardCoroutine;
     private Coroutine resultCoroutine;
+    private Button leftButton;
+    private Button rightButton;
+    private WaitForSeconds normalTextWait;
+    private WaitForSeconds fastTextWait;
+    private WaitForSeconds walkWait;
+    private WaitForSeconds textWait;
+
+    private bool leftButtonPressed = false;
+    private bool rightButtonPressed = false;
+
+    public static event Action<bool> SpaceKeyPressed;
 
     private void Awake()
     {
         Instance = this;
+        leftButton = left_button != null ? left_button.GetComponent<Button>() : null;
+        rightButton = right_button != null ? right_button.GetComponent<Button>() : null;
+        normalTextWait = new WaitForSeconds(0.05f);
+        fastTextWait = new WaitForSeconds(0.000005f);
+        textWait = normalTextWait;
+        walkWait = new WaitForSeconds(walkDelay);
         UIManagerEvent?.Invoke();
     }
 
     void Start()
     {
-    
+        ClearPreviewStats();
     }
 
     public void Update(){
         if (Input.GetKeyDown(KeyCode.W))
         {
            delay=0.000005f;
+           textWait = fastTextWait;
         }
 
         if (Input.GetKeyUp(KeyCode.W))
         {
            delay=0.05f;
+           textWait = normalTextWait;
+        }
+
+
+        if(Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            leftButtonPressed = true;
+            rightButtonPressed = false;
+            OnHoverL();
+        }
+
+        if(Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            leftButtonPressed = false;
+            rightButtonPressed = true;
+            OnHoverR();
+        }
+        
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            HidePreviewStats();
+            if (leftButtonPressed)
+            {
+                leftButtonPressed = false;
+                rightButtonPressed = false;
+                SpaceKeyPressed?.Invoke(true);
+            }
+            else if (rightButtonPressed)
+            {
+                leftButtonPressed = false;
+                rightButtonPressed = false;
+                SpaceKeyPressed?.Invoke(false);
+            }
         }
     }
 
@@ -65,9 +116,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI motivation_label;
     [SerializeField] private TextMeshProUGUI motivation_preview_label;
     [SerializeField] private Slider rebellion_bar;
-
-    [SerializeField] private Slider preview_rebellion_bar;
-    [SerializeField] private Image preview_fill_image;
+    [SerializeField] private TextMeshProUGUI rebellion_preview_label;
 
 
     [SerializeField] private TextMeshProUGUI chatBubble;
@@ -93,7 +142,11 @@ public class UIManager : MonoBehaviour
         GameManager.OnCardChanged -= SetCardFromEvent;
         GameManager.OnGameReset -= UIReset;
         ResourceManager.OnGameResult -= HandleGameResult;
+       
     }
+  
+
+    
 
 
     public void UpdateUIStats(int population,int supply,int motivation,float rebellion)
@@ -109,10 +162,11 @@ public class UIManager : MonoBehaviour
         if (population_preview_label != null) population_preview_label.text = "";
         if (supply_preview_label != null) supply_preview_label.text = "";
         if (motivation_preview_label != null) motivation_preview_label.text = "";
+        if (rebellion_preview_label != null) rebellion_preview_label.text = "";
     }
 
     private void SetCardFromEvent(EventCard card)
-    {
+    {   
         currentEvent = card;
         if (cardCoroutine != null)
         {
@@ -124,9 +178,12 @@ public class UIManager : MonoBehaviour
             resultCoroutine = null;
         }
         HidePreviewStats();
-        disableButtons();
+        LockButtons();
+        //disableButtons(); Karakter ekrandan çıkmadan önce butonları devre dışı bırakmak, butonun basıldığı an gitmesine sebep oluyor. Bu yüzden bu satırı yorum satırı yaptım.
         cardCoroutine = StartCoroutine(SetCard(card));
     }
+
+    
 
     private void HandleGameResult(ResourceManager.GameResult result)
     {
@@ -162,6 +219,18 @@ public class UIManager : MonoBehaviour
 
 
 
+    public void LockButtons()
+    {
+        if (leftButton != null) leftButton.interactable = false;
+        if (rightButton != null) rightButton.interactable = false;
+    }
+
+    public void UnlockButtons()
+    {
+        if (leftButton != null) leftButton.interactable = true;
+        if (rightButton != null) rightButton.interactable = true;
+    }
+
     public void disableButtons()
     {
         left_button.SetActive(false);
@@ -187,14 +256,17 @@ public class UIManager : MonoBehaviour
 
     public IEnumerator SetCard(EventCard currentEvent)
     {
-        
+        LockButtons();
         if (sadFolk.transform.localPosition.x != 10f)
     {
+        
         yield return StartCoroutine(sadFolkWalk(10f));
+        
     }
     if (angryFolk.transform.localPosition.x != 10f)
     {
         yield return StartCoroutine(angryFolkWalk(10f));
+        
     }
 
         ResetCharacterPositions();
@@ -203,9 +275,7 @@ public class UIManager : MonoBehaviour
         HidePreviewStats();
         
         tenet.StopTalking();
-
         
-
         if (currentEvent.messenger == EventCard.messageSource.tenet)
         {
             chatBubbleBG.rectTransform.localScale = new Vector3(1, 1, 1); // Flip the chat bubble background for tenet
@@ -227,10 +297,12 @@ public class UIManager : MonoBehaviour
             }
         }
        
+        StringBuilder storyBuilder = new StringBuilder(currentEvent.story.Length);
         foreach (char c in currentEvent.story)
         {
-            chatBubble.text += c;
-            yield return new WaitForSeconds(delay);
+            storyBuilder.Append(c);
+            chatBubble.text = storyBuilder.ToString();
+            yield return textWait;
         }
 
         if(currentEvent.messenger == EventCard.messageSource.tenet)
@@ -251,13 +323,14 @@ public class UIManager : MonoBehaviour
         lButtonText.text = currentEvent.lButtonText;
         rButtonText.text = currentEvent.rButtonText;
         activateButtons();
+        UnlockButtons();
+        GameManager.Instance?.UnlockChoiceButtons();
         cardCoroutine = null;
     }
 
     public bool isObjectHere(GameObject obj, Vector3 targetPosition, float threshold)
     {
-        float distance = Vector3.Distance(obj.transform.localPosition, targetPosition);
-        return distance <= threshold;
+        return (obj.transform.localPosition - targetPosition).sqrMagnitude <= threshold * threshold;
     }
 
     public void ResetCharacterPositions()
@@ -294,13 +367,11 @@ public class UIManager : MonoBehaviour
         // MoveTowards: Mevcut konumdan hedefe doğru belirlediğin hızda (0.2f) pürüzsüzce ilerler
         // Hedefi asla ıskalamaz, tam hedefe geldiğinde durur.
 
-        Debug.Log("Şu anki X: " + angryFolk.transform.localPosition.x + " | Hedef: " + targetX);
-
         float yeniX = Mathf.MoveTowards(angryFolk.transform.localPosition.x, targetX, 0.2f);
         
         angryFolk.transform.localPosition = new Vector3(yeniX, angryFolk.transform.localPosition.y, angryFolk.transform.localPosition.z);
         
-        yield return new WaitForSeconds(walkDelay);
+        yield return walkWait;
     }
     
     angryFolk.StopWalking();
@@ -326,12 +397,11 @@ public class UIManager : MonoBehaviour
         // MoveTowards: Mevcut konumdan hedefe doğru belirlediğin hızda (0.2f) pürüzsüzce ilerler
         // Hedefi asla ıskalamaz, tam hedefe geldiğinde durur.
 
-        Debug.Log("Şu anki X: " + sadFolk.transform.localPosition.x + " | Hedef: " + targetX);
         float yeniX = Mathf.MoveTowards(sadFolk.transform.localPosition.x, targetX, 0.2f);
         
         sadFolk.transform.localPosition = new Vector3(yeniX, sadFolk.transform.localPosition.y, sadFolk.transform.localPosition.z);
         
-        yield return new WaitForSeconds(walkDelay);
+        yield return walkWait;
     }
     
     sadFolk.StopWalking();
@@ -345,10 +415,12 @@ public class UIManager : MonoBehaviour
         string winMessage = "EFENDİM ARTIK KOCAMAN BİR ORDUMUZ VAR!!!!";
         chatBubble.text = "";
         disableButtons();
+        StringBuilder messageBuilder = new StringBuilder(winMessage.Length);
         foreach(char C in winMessage)
         {
-            chatBubble.text += C;
-            yield return new WaitForSeconds(0.05f);
+            messageBuilder.Append(C);
+            chatBubble.text = messageBuilder.ToString();
+            yield return normalTextWait;
         }
         resultCoroutine = null;
     }
@@ -360,10 +432,12 @@ public class UIManager : MonoBehaviour
         string winMessage = "efendim üzgünüm ama bütün birlikler toplandı ve üstümüze doğru geliyorlar...";
         chatBubble.text = "";
         disableButtons();
+        StringBuilder messageBuilder = new StringBuilder(winMessage.Length);
         foreach (char C in winMessage)
         {
-            chatBubble.text += C;
-            yield return new WaitForSeconds(0.05f);
+            messageBuilder.Append(C);
+            chatBubble.text = messageBuilder.ToString();
+            yield return normalTextWait;
         }
         resultCoroutine = null;
     }
@@ -426,47 +500,21 @@ public class UIManager : MonoBehaviour
         supply_label.text = "Erzak: " + currentSupply.ToString();
         motivation_label.text = "Moral: " + currentMotivation.ToString();
 
-        SetPreviewStat(population_preview_label, currentPopulation, prePopulation);
-        SetPreviewStat(supply_preview_label, currentSupply, preSupply);
-        SetPreviewStat(motivation_preview_label, currentMotivation, preMotivation);
-
-        //Rebellion part is a little bit more complicated
-        if (preRebellion > 0)
-        {
-            // İsyan artacaksa: Ana bar sabit, saydam bar ileride. Renk: Saydam Kırmızı
-            rebellion_bar.value = currentRebellion;
-            preview_rebellion_bar.value = currentRebellion + preRebellion;
-            preview_fill_image.color = new Color(1f, 0f, 0f, 0.5f);
-        }
-        else if (preRebellion < 0)
-        {
-            // İsyan azalacaksa: Ana bar geriler, saydam bar eski konumda kalır. Renk: Saydam Yeşil
-            rebellion_bar.value = currentRebellion + preRebellion;
-            preview_rebellion_bar.value = currentRebellion;
-            preview_fill_image.color = new Color(0f, 1f, 0f, 0.5f);
-        }
-        else
-        {
-            // Değişim yoksa barları eşitle ve saydam barı tamamen görünmez yap (Alpha = 0)
-            rebellion_bar.value = currentRebellion;
-            preview_rebellion_bar.value = currentRebellion;
-            preview_fill_image.color = new Color(1f, 1f, 1f, 0f);
-        }
-
-
+        SetPreviewStat(population_preview_label, prePopulation);
+        SetPreviewStat(supply_preview_label, preSupply);
+        SetPreviewStat(motivation_preview_label, preMotivation);
+        SetPreviewStat(rebellion_preview_label, preRebellion);
+        rebellion_bar.value = currentRebellion;
     }
-    private void SetPreviewStat(TextMeshProUGUI previewLabel, int currentValue, int change)
+
+    private void SetPreviewStat(TextMeshProUGUI previewLabel, int change)
     {
         if (previewLabel == null)
         {
             return;
         }
 
-        previewLabel.text = change > 0
-            ? "<color=green>+" + change.ToString() + "</color>"
-            : change < 0
-                ? "<color=red>" + change.ToString() + "</color>"
-                : "";
+        previewLabel.text = change != 0 ? "*" : "";
     }
 
     private void ClearPreviewStats()
@@ -474,6 +522,7 @@ public class UIManager : MonoBehaviour
         if (population_preview_label != null) population_preview_label.text = "";
         if (supply_preview_label != null) supply_preview_label.text = "";
         if (motivation_preview_label != null) motivation_preview_label.text = "";
+        if (rebellion_preview_label != null) rebellion_preview_label.text = "";
     }
 
     public void HidePreviewStats()
@@ -482,10 +531,7 @@ public class UIManager : MonoBehaviour
         motivation_label.text = "Moral: " + currentMotivation.ToString();
         supply_label.text = "Erzak: " + currentSupply.ToString();
         ClearPreviewStats();
-        //Rebellion part    
         rebellion_bar.value = currentRebellion;
-        preview_rebellion_bar.value = currentRebellion;
-        preview_fill_image.color = new Color(1f, 1f, 1f, 0f); // Alpha'yı sıfırla
     }
 
 }

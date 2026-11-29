@@ -46,13 +46,8 @@ public class ResourceManager : MonoBehaviour
         motivation += _motivation;
         rebellion += _rebellion;
 
-        population = Mathf.Clamp(population, 0, 100);
-        supply = Mathf.Clamp(supply, 0, 100);
-        motivation = Mathf.Clamp(motivation, 0, 100);
-        rebellion = Mathf.Clamp(rebellion, 0f, 100f);
-
-        OnResourceChanged?.Invoke(population, supply, motivation, rebellion);
-        OnGameResult?.Invoke(isLose() ? GameResult.Lost : isWin() ? GameResult.Won : GameResult.None);
+        ClampStats();
+        NotifyStatsChanged();
     }
 
     public void SetStats(int _population, int _supply, int _motivation, float _rebellion)
@@ -62,10 +57,29 @@ public class ResourceManager : MonoBehaviour
         motivation = Mathf.Clamp(_motivation, 0, 100);
         rebellion = Mathf.Clamp(_rebellion, 0f, 100f);
 
-        OnResourceChanged?.Invoke(population, supply, motivation, rebellion);
-        OnGameResult?.Invoke(isLose() ? GameResult.Lost : isWin() ? GameResult.Won : GameResult.None);
+        NotifyStatsChanged();
     }
 
+    private void ClampStats()
+    {
+        population = Mathf.Clamp(population, 0, 100);
+        supply = Mathf.Clamp(supply, 0, 100);
+        motivation = Mathf.Clamp(motivation, 0, 100);
+        rebellion = Mathf.Clamp(rebellion, 0f, 100f);
+    }
+
+    private void NotifyStatsChanged()
+    {
+        OnResourceChanged?.Invoke(population, supply, motivation, rebellion);
+
+        GameResult result = isLose()
+            ? GameResult.Lost
+            : isWin()
+                ? GameResult.Won
+                : GameResult.None;
+
+        OnGameResult?.Invoke(result);
+    }
 
 
 

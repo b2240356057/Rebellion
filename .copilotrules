@@ -1,2 +1,6 @@
-1 Asla büyük bir değişiklik yapma mesela 100 satırdan fazla bir değişiklik yapma.
-2 Dosyaları belirtmek istediğinde dosya yolunu söyleme kısaca adını söyle yeterli.
+# Unity C# Kodlama Kuralları
+- Yeni özellik eklerken mevcut sınıfları şişirme; her sınıf tek bir sorumluluğa (SRP) sahip olsun.
+- UI görsel güncellemeleri, ses efektleri ve oyun mantığını aynı sınıf içinde birleştirme.
+- Sınıflar arası iletişimde sıkı bağımlılık (direct reference) yerine C# `event` / `Action` yapısını kullan.
+- Yeni bir metod veya sınıf yazmadan önce mevcut kodda tekrar eden mantık varsa önce onu sadeleştir (refactor).
+- Gereksiz Coroutine ve `Update()` yükü oluşturma; sadece ihtiyaç duyulan yerde kullan.
