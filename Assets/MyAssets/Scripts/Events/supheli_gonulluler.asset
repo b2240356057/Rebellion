@@ -12,15 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: supheli_gonulluler
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "On ki\u015Filik gen\xE7 bir grup kat\u0131lmak istiyor; aralar\u0131nda
-    casus olabilir."
+  story: "On gen\xE7 kampa kat\u0131lmak istiyor; aralar\u0131nda casus olabilir."
   lButtonText: AL
   rButtonText: "Geri \xE7evir"
+  messenger: 0
+  emotion: 0
   l_population: 10
+  l_supply: -5
+  l_motivation: 5
+  l_rebellion: 5
   r_population: 0
-  l_supply: 0
   r_supply: 0
-  l_motivation: 10
-  r_motivation: -15
-  l_rebellion: 10
+  r_motivation: -5
   r_rebellion: 0
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

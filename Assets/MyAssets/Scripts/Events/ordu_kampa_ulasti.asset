@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
+  m_Name: ordu_kampa_ulasti
+  m_EditorClassIdentifier: Assembly-CSharp::EventCard
+  story: "Kurtarılan siyasi tutsaklar kampa ulaştı; peşlerindeki ordu kampı kuşattı."
+  lButtonText: "Savunma hattı kur"
+  rButtonText: "Görüşme teklif et"
+  messenger: 1
+  emotion: 1
+  l_population: 0
+  l_supply: -5
+  l_motivation: 5
+  l_rebellion: -5
+  r_population: 0
+  r_supply: -5
+  r_motivation: 0
+  r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

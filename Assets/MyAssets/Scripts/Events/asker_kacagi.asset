@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: asker_kacagi
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "N\xF6bet\xE7iler silah\u0131n\u0131 al\u0131p ka\xE7m\u0131\u015F; disiplin sorgulan\u0131yor."
+  story: "N\xF6bet\xE7iler silahlar\u0131n\u0131 al\u0131p ka\xE7t\u0131."
   lButtonText: "Cezaland\u0131r\n"
   rButtonText: "B\u0131rak\n"
   messenger: 1
   emotion: 1
   l_population: 0
   l_supply: 0
-  l_motivation: -15
-  l_rebellion: -25
+  l_motivation: -5
+  l_rebellion: -5
   r_population: -5
   r_supply: 0
-  r_motivation: 15
-  r_rebellion: 20
+  r_motivation: 5
+  r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

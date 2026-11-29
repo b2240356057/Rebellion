@@ -37,6 +37,8 @@ public class EventCard : ScriptableObject
     public int r_motivation; 
     public int r_rebellion;
 
-
+    [Header("Follow-up Events")]
+    public EventCard l_followUp;
+    public EventCard r_followUp;
 
 }   

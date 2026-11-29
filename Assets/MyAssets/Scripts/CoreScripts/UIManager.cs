@@ -22,7 +22,6 @@ public class UIManager : MonoBehaviour
 
     public static event Action UIManagerEvent;
 
-    private float delay=0.05f;
     private int currentPopulation;
     private int currentSupply;
     private int currentMotivation;
@@ -62,13 +61,11 @@ public class UIManager : MonoBehaviour
     public void Update(){
         if (Input.GetKeyDown(KeyCode.W))
         {
-           delay=0.000005f;
            textWait = fastTextWait;
         }
 
         if (Input.GetKeyUp(KeyCode.W))
         {
-           delay=0.05f;
            textWait = normalTextWait;
         }
 

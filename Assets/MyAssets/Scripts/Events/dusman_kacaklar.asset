@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: dusman_kacaklar
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Gece devriyesinde bir grup yakalad\u0131k. \xDCzerlerinde kar\u015F\u0131 taraf\u0131n \xFCniformas\u0131 var ama silahlar\u0131n\u0131 at\u0131p teslim oldular. 'Biz de zorla askere al\u0131nd\u0131k, sizin saflar\u0131n\u0131zda sava\u015Fmak istiyoruz' diye yalvar\u0131yorlar."
+  story: "Yakalanan d\xFC\u015Fman askerleri silah b\u0131rakt\u0131; zorla askere al\u0131nd\u0131klar\u0131n\u0131 s\xF6yleyip saflar\u0131n\u0131za kat\u0131lmak istiyorlar."
   lButtonText: "Aram\u0131za kat\u0131lmalar\u0131na izin ver"
   rButtonText: Casus olabilirler, infaz edin
   messenger: 1
   emotion: 0
   l_population: 10
-  l_supply: -10
-  l_motivation: -10
-  l_rebellion: 10
+  l_supply: -5
+  l_motivation: -5
+  l_rebellion: 5
   r_population: 0
-  r_supply: 10
+  r_supply: 5
   r_motivation: 10
   r_rebellion: -10
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

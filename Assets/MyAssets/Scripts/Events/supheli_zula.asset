@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: supheli_zula
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Ke\u015Fif ekibi sakl\u0131 zula buldu; riskli ama f\u0131rsat var."
+  story: "Keşif ekibi riskli ama değerli olabilecek gizli bir zula buldu."
   lButtonText: "Giri\u015F riskini al"
   rButtonText: "G\xFCvenli ol\n"
-  l_population: -5
+  l_population: 0
   r_population: 0
-  l_supply: 20
+  l_supply: 10
   r_supply: 0
   l_motivation: 5
-  r_motivation: -10
+  r_motivation: -5
   l_rebellion: 0
   r_rebellion: 0

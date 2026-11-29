@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: salgin_hastalik
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Dizanteri salg\u0131n\u0131 ba\u015Flad\u0131; temiz su ve sa\u011Fl\u0131k kritik."
+  story: "Dizanteri salgını başladı; temiz su ve sağlık desteği gerekiyor."
   lButtonText: Karanitanaya al
   rButtonText: "\u0130la\xE7la ge\xE7i\u015Ftir"
   messenger: 1
   emotion: 1
   l_population: 0
-  l_supply: -10
-  l_motivation: -5
+  l_supply: -5
+  l_motivation: 0
   l_rebellion: -5
   r_population: 0
   r_supply: -5
-  r_motivation: -10
-  r_rebellion: 5
+  r_motivation: 5
+  r_rebellion: -5

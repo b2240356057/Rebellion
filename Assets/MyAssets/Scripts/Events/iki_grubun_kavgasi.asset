@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: iki_grubun_kavgasi
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "\u0130ki grup aras\u0131nda kavga \xE7\u0131kt\u0131; birka\xE7 yaral\u0131 var."
+  story: "Kavga \xE7\u0131kt\u0131, yaral\u0131lar var."
   lButtonText: Kov
   rButtonText: "Bar\u0131\u015Ft\u0131r"
   messenger: 1
   emotion: 0
-  l_population: -10
+  l_population: -5
   l_supply: 0
   l_motivation: -5
-  l_rebellion: -20
+  l_rebellion: -10
   r_population: 0
   r_supply: 0
-  r_motivation: 15
+  r_motivation: 10
   r_rebellion: -5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

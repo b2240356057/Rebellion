@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: madenci_firari
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Komutan\u0131m, a\u015Fa\u011F\u0131daki bak\u0131r madeninden ka\xE7an bir grup i\u015F\xE7i kampa dayand\u0131. \xDCstleri ba\u015Flar\u0131 peri\u015Fan ama 'Bize silah verin, o madeni ba\u015Flar\u0131na y\u0131kal\u0131m' diyorlar. Alal\u0131m m\u0131 i\xE7eri?"
+  story: "Bak\u0131r madeninden ka\xE7an i\u015F\xE7iler, silahlan\u0131p madene sald\u0131rmak i\xE7in kampa kat\u0131lmak istiyor."
   lButtonText: "Silahland\u0131r ve i\xE7eri al"
   rButtonText: "Geri g\xF6nder, buras\u0131 m\xFClteci kamp\u0131 de\u011Fil"
   messenger: 1
   emotion: 1
   l_population: 10
-  l_supply: -10
-  l_motivation: 10
+  l_supply: -5
+  l_motivation: 5
   l_rebellion: 0
   r_population: 0
-  r_supply: 10
-  r_motivation: -10
+  r_supply: 0
+  r_motivation: -5
   r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

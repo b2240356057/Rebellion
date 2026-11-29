@@ -29,9 +29,9 @@ public class GameManager : MonoBehaviour
     
 
     public List<EventCard> eventList = new List<EventCard>();
-    private readonly HashSet<EventCard> pastEventList = new HashSet<EventCard>();
+    private readonly Queue<EventCard> normalEventQueue = new Queue<EventCard>();
+    private readonly List<EventCard> pastEventList = new List<EventCard>();
     private WaitForSeconds choiceDelayWait;
-    
 
     public CharacterAnimController sadFolk;
     public CharacterAnimController angryFolk;
@@ -98,48 +98,46 @@ public class GameManager : MonoBehaviour
     EventCard currentEvent;
     public void DrawRandomCard()
     {
-        if (eventList == null || eventList.Count == 0)
+        if (normalEventQueue.Count == 0)
         {
-            return;
-        }
-
-        int startIndex = UnityEngine.Random.Range(0, eventList.Count);
-        EventCard selectedCard = null;
-
-        for (int offset = 0; offset < eventList.Count; offset++)
-        {
-            int candidateIndex = (startIndex + offset) % eventList.Count;
-            EventCard candidate = eventList[candidateIndex];
-
-            if (candidate != null && !pastEventList.Contains(candidate))
+            if (pastEventList.Count == 0)
             {
-                selectedCard = candidate;
-                break;
+                return;
             }
-        }
 
-        if (selectedCard == null)
-        {
+            RefillNormalEventQueue(pastEventList);
             pastEventList.Clear();
-            for (int i = 0; i < eventList.Count; i++)
-            {
-                int candidateIndex = (startIndex + i) % eventList.Count;
-                if (eventList[candidateIndex] != null)
-                {
-                    selectedCard = eventList[candidateIndex];
-                    break;
-                }
-            }
         }
 
-        if (selectedCard == null)
-        {
-            return;
-        }
-
-        currentEvent = selectedCard;
+        currentEvent = normalEventQueue.Dequeue();
         pastEventList.Add(currentEvent);
         OnCardChanged?.Invoke(currentEvent);
+    }
+
+    private void RefillNormalEventQueue(IEnumerable<EventCard> events)
+    {
+        List<EventCard> shuffledEvents = new List<EventCard>();
+        foreach (EventCard eventCard in events)
+        {
+            if (eventCard != null)
+            {
+                shuffledEvents.Add(eventCard);
+            }
+        }
+
+        for (int i = shuffledEvents.Count - 1; i > 0; i--)
+        {
+            int swapIndex = UnityEngine.Random.Range(0, i + 1);
+            EventCard eventCard = shuffledEvents[i];
+            shuffledEvents[i] = shuffledEvents[swapIndex];
+            shuffledEvents[swapIndex] = eventCard;
+        }
+
+        normalEventQueue.Clear();
+        foreach (EventCard eventCard in shuffledEvents)
+        {
+            normalEventQueue.Enqueue(eventCard);
+        }
     }
 
     
@@ -215,7 +213,19 @@ public class GameManager : MonoBehaviour
 
         if (currentState != GameState.ended)
         {
-            SkipNextEvent();
+            EventCard followUpEvent = isLeftChoice
+                ? currentEvent.l_followUp
+                : currentEvent.r_followUp;
+
+            if (followUpEvent != null)
+            {
+                currentEvent = followUpEvent;
+                OnCardChanged?.Invoke(currentEvent);
+            }
+            else
+            {
+                SkipNextEvent();
+            }
         }
     }
 
@@ -277,8 +287,9 @@ public class GameManager : MonoBehaviour
 
     public void StartTheGame()
     {
-        GameReset();
         pastEventList.Clear();
+        RefillNormalEventQueue(eventList);
+        GameReset();
         SkipNextEvent();
     }
 

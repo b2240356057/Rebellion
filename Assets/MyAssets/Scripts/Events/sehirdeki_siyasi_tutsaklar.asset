@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: sehirdeki_siyasi_tutsaklar
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "\u015Eehirdeki h\xFCcre evimizden haber var! \u0130ki g\xFCn sonra hapishaneden birka\xE7 \xF6nemli siyasi tutukluyu ka\xE7\u0131racaklar. Onlar\u0131 bizim kampa getirmek istiyorlar ama pe\u015Flerinde koca bir ordu olacak."
+  story: "İki gün içinde siyasi tutuklular kaçırılacak; kampa gelirlerse peşlerine ordu düşecek."
   lButtonText: "Gelsinler, onlar\u0131 koruruz"
   rButtonText: "\xC7ok riskli, s\u0131n\u0131r\u0131 ge\xE7sinler"
   messenger: 1
   emotion: 1
-  l_population: 15
-  l_supply: -20
-  l_motivation: 15
-  l_rebellion: -15
+  l_population: 10
+  l_supply: -5
+  l_motivation: 5
+  l_rebellion: -5
   r_population: 0
   r_supply: 5
   r_motivation: -5
   r_rebellion: 5
+  l_followUp: {fileID: 11400000, guid: 0e110c209b374d8796042cf0b620dbc1, type: 2}
+  r_followUp: {fileID: 0}
