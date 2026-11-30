@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: ordu_kampa_ulasti
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Kurtarılan siyasi tutsaklar kampa ulaştı; peşlerindeki ordu kampı kuşattı."
-  lButtonText: "Savunma hattı kur"
-  rButtonText: "Görüşme teklif et"
+  story: "Kurtar\u0131lan siyasi tutsaklar kampa ula\u015Ft\u0131; pe\u015Flerindeki ordu kamp\u0131 ku\u015Fatt\u0131."
+  lButtonText: "Kamp\u0131 savun"
+  rButtonText: "tutsaklar\u0131 iade et"
   messenger: 1
   emotion: 1
-  l_population: 0
-  l_supply: -5
-  l_motivation: 5
+  l_population: -15
+  l_supply: -10
+  l_motivation: 10
   l_rebellion: -5
-  r_population: 0
-  r_supply: -5
-  r_motivation: 0
-  r_rebellion: 5
+  r_population: -10
+  r_supply: 0
+  r_motivation: -10
+  r_rebellion: 10
   l_followUp: {fileID: 0}
   r_followUp: {fileID: 0}

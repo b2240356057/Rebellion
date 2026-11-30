@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: supheli_gonulluler
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
   story: "On gen\xE7 kampa kat\u0131lmak istiyor; aralar\u0131nda casus olabilir."
-  lButtonText: AL
+  lButtonText: Kampa al
   rButtonText: "Geri \xE7evir"
   messenger: 0
   emotion: 0
   l_population: 10
-  l_supply: -5
-  l_motivation: 5
+  l_supply: 0
+  l_motivation: 0
   l_rebellion: 5
   r_population: 0
   r_supply: 0

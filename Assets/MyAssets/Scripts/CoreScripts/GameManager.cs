@@ -53,12 +53,18 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            OnStatsChangeRequested?.Invoke(5, 0, 0, 0);
+            if (OnStatsChangeRequested != null)
+            {
+                OnStatsChangeRequested.Invoke(5, 0, 0, 0);
+            }
         }
 
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            OnStatsChangeRequested?.Invoke(-5, 0, 0, 0);
+            if (OnStatsChangeRequested != null)
+            {
+                OnStatsChangeRequested.Invoke(-5, 0, 0, 0);
+            }
         }
 
         
@@ -111,7 +117,10 @@ public class GameManager : MonoBehaviour
 
         currentEvent = normalEventQueue.Dequeue();
         pastEventList.Add(currentEvent);
-        OnCardChanged?.Invoke(currentEvent);
+        if (OnCardChanged != null)
+        {
+            OnCardChanged.Invoke(currentEvent);
+        }
     }
 
     private void RefillNormalEventQueue(IEnumerable<EventCard> events)
@@ -163,8 +172,11 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
-
-        UIManager.Instance?.LockButtons();
+        LeaderTalking(true);
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.LockButtons();
+        }
         isProcessing = true;
         StartCoroutine(ProcessChoice(leftChoiceButton, leftClickedSprite, leftNormalSprite, true));
     }
@@ -175,52 +187,108 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
-
-        UIManager.Instance?.LockButtons();
+        LeaderTalking(true);
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.LockButtons();
+        }
         isProcessing = true;
         StartCoroutine(ProcessChoice(rightChoiceButton, rightClickedSprite, rightNormalSprite, false));
     }
 
+    public void LeaderTalking(bool isTalking)
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.LeaderTalking(isTalking);
+        }
+    }
+
     private IEnumerator ProcessChoice(Button selectedButton, Sprite clickedSprite, Sprite normalSprite, bool isLeftChoice)
     {
-        leftChoiceTransition = leftChoiceButton != null ? leftChoiceButton.transition : Selectable.Transition.None;
-        rightChoiceTransition = rightChoiceButton != null ? rightChoiceButton.transition : Selectable.Transition.None;
+        if (leftChoiceButton != null)
+        {
+            leftChoiceTransition = leftChoiceButton.transition;
+        }
+        else
+        {
+            leftChoiceTransition = Selectable.Transition.None;
+        }
 
-        SetButtonLocked(leftChoiceButton);
-        SetButtonLocked(rightChoiceButton);
+        if (rightChoiceButton != null)
+        {
+            rightChoiceTransition = rightChoiceButton.transition;
+        }
+        else
+        {
+            rightChoiceTransition = Selectable.Transition.None;
+        }
+
+        if (leftChoiceButton != null)
+        {
+            leftChoiceButton.transition = Selectable.Transition.None;
+            leftChoiceButton.interactable = false;
+        }
+
+        if (rightChoiceButton != null)
+        {
+            rightChoiceButton.transition = Selectable.Transition.None;
+            rightChoiceButton.interactable = false;
+        }
 
         if (selectedButton != null)
         {
             selectedButton.transition = Selectable.Transition.None;
-            selectedButton.image.sprite = clickedSprite != null ? clickedSprite : selectedButton.image.sprite;
+            if (clickedSprite != null)
+            {
+                selectedButton.image.sprite = clickedSprite;
+            }
         }
 
         yield return choiceDelayWait;
 
         if (selectedButton != null)
         {
-            selectedButton.image.sprite = normalSprite != null ? normalSprite : selectedButton.image.sprite;
+            if (normalSprite != null)
+            {
+                selectedButton.image.sprite = normalSprite;
+            }
         }
 
         if (isLeftChoice)
         {
-            OnStatsChangeRequested?.Invoke(currentEvent.l_population, currentEvent.l_supply, currentEvent.l_motivation, currentEvent.l_rebellion);
+            if (OnStatsChangeRequested != null)
+            {
+                OnStatsChangeRequested.Invoke(currentEvent.l_population, currentEvent.l_supply, currentEvent.l_motivation, currentEvent.l_rebellion);
+            }
         }
         else
         {
-            OnStatsChangeRequested?.Invoke(currentEvent.r_population, currentEvent.r_supply, currentEvent.r_motivation, currentEvent.r_rebellion);
+            if (OnStatsChangeRequested != null)
+            {
+                OnStatsChangeRequested.Invoke(currentEvent.r_population, currentEvent.r_supply, currentEvent.r_motivation, currentEvent.r_rebellion);
+            }
         }
 
         if (currentState != GameState.ended)
         {
-            EventCard followUpEvent = isLeftChoice
-                ? currentEvent.l_followUp
-                : currentEvent.r_followUp;
+            EventCard followUpEvent;
+            if (isLeftChoice)
+            {
+                followUpEvent = currentEvent.l_followUp;
+            }
+            else
+            {
+                followUpEvent = currentEvent.r_followUp;
+            }
 
             if (followUpEvent != null)
             {
                 currentEvent = followUpEvent;
-                OnCardChanged?.Invoke(currentEvent);
+                if (OnCardChanged != null)
+                {
+                    OnCardChanged.Invoke(currentEvent);
+                }
             }
             else
             {
@@ -231,31 +299,19 @@ public class GameManager : MonoBehaviour
 
     public void UnlockChoiceButtons()
     {
-        RestoreButton(leftChoiceButton, leftChoiceTransition);
-        RestoreButton(rightChoiceButton, rightChoiceTransition);
+        if (leftChoiceButton != null)
+        {
+            leftChoiceButton.transition = leftChoiceTransition;
+            leftChoiceButton.interactable = true;
+        }
+
+        if (rightChoiceButton != null)
+        {
+            rightChoiceButton.transition = rightChoiceTransition;
+            rightChoiceButton.interactable = true;
+        }
+
         isProcessing = false;
-    }
-
-    private void SetButtonLocked(Button button)
-    {
-        if (button == null)
-        {
-            return;
-        }
-
-        button.transition = Selectable.Transition.None;
-        button.interactable = false;
-    }
-
-    private void RestoreButton(Button button, Selectable.Transition originalTransition)
-    {
-        if (button == null)
-        {
-            return;
-        }
-
-        button.transition = originalTransition;
-        button.interactable = true;
     }
     
    
@@ -296,9 +352,16 @@ public class GameManager : MonoBehaviour
 
     public void GameReset()
     {
-        OnStatsResetRequested?.Invoke();
+        if (OnStatsResetRequested != null)
+        {
+            OnStatsResetRequested.Invoke();
+        }
+
         currentState = GameState.working;
-        OnGameReset?.Invoke();
+        if (OnGameReset != null)
+        {
+            OnGameReset.Invoke();
+        }
     }
 
     public EventCard getCurrentCard()

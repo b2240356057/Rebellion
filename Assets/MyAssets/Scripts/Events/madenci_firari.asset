@@ -25,5 +25,5 @@ MonoBehaviour:
   r_supply: 0
   r_motivation: -5
   r_rebellion: 5
-  l_followUp: {fileID: 0}
+  l_followUp: {fileID: 11400000, guid: 5aae6b011d5d4b768e1c6b4d29974c33, type: 2}
   r_followUp: {fileID: 0}

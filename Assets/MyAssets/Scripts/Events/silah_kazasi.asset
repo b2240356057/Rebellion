@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: silah_kazasi
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Silah kazasında biri ağır yaralandı."
+  story: "Silah kazas\u0131nda biri a\u011F\u0131r yaraland\u0131."
   lButtonText: Tedavi et
-  rButtonText: "\u0130hmalkar ol"
+  rButtonText: "\u0130hmal et"
+  messenger: 0
+  emotion: 0
   l_population: 0
-  r_population: 0
   l_supply: -5
-  r_supply: 0
   l_motivation: 5
-  r_motivation: -5
   l_rebellion: -5
+  r_population: 0
+  r_supply: 0
+  r_motivation: -5
   r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

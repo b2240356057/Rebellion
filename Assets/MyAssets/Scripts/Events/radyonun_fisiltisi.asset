@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: radyonun_fisiltisi
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Radyo yayını komşu köylüleri kampa getirdi; davaya inanıyorlar ama az erzakları var."
+  story: "Radyo yay\u0131n\u0131 kom\u015Fu k\xF6yl\xFCleri kampa getirdi; davaya inan\u0131yorlar ama az erzaklar\u0131 var."
   lButtonText: "Kap\u0131lar\u0131m\u0131z herkese a\xE7\u0131k"
   rButtonText: "Sadece silah tutabilenler kals\u0131n"
+  messenger: 0
+  emotion: 0
   l_population: 10
   l_supply: 5
   l_motivation: 5
-  l_rebellion: 5
+  l_rebellion: 0
   r_population: 5
   r_supply: 0
-  r_motivation: 0
+  r_motivation: -5
   r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

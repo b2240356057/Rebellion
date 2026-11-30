@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50dd5c5ea3230ca4b8b54de4498e13f5, type: 3}
   m_Name: propaganda_bildirisi
   m_EditorClassIdentifier: Assembly-CSharp::EventCard
-  story: "Düşman bildirileri halkta huzursuzluk yarattı."
+  story: "D\xFC\u015Fman bildirileri halkta huzursuzluk yaratt\u0131."
   lButtonText: Toplat ve yak
   rButtonText: "\u0130zin ver"
+  messenger: 0
+  emotion: 0
   l_population: 0
-  r_population: 0
   l_supply: 0
-  r_supply: 0
-  l_motivation: -5
-  r_motivation: 5
+  l_motivation: 0
   l_rebellion: -5
+  r_population: 0
+  r_supply: 0
+  r_motivation: 0
   r_rebellion: 5
+  l_followUp: {fileID: 0}
+  r_followUp: {fileID: 0}

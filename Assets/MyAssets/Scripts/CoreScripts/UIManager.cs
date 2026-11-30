@@ -44,13 +44,32 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        leftButton = left_button != null ? left_button.GetComponent<Button>() : null;
-        rightButton = right_button != null ? right_button.GetComponent<Button>() : null;
+        if (left_button != null)
+        {
+            leftButton = left_button.GetComponent<Button>();
+        }
+        else
+        {
+            leftButton = null;
+        }
+
+        if (right_button != null)
+        {
+            rightButton = right_button.GetComponent<Button>();
+        }
+        else
+        {
+            rightButton = null;
+        }
+
         normalTextWait = new WaitForSeconds(0.05f);
         fastTextWait = new WaitForSeconds(0.000005f);
         textWait = normalTextWait;
         walkWait = new WaitForSeconds(walkDelay);
-        UIManagerEvent?.Invoke();
+        if (UIManagerEvent != null)
+        {
+            UIManagerEvent.Invoke();
+        }
     }
 
     void Start()
@@ -91,13 +110,19 @@ public class UIManager : MonoBehaviour
             {
                 leftButtonPressed = false;
                 rightButtonPressed = false;
-                SpaceKeyPressed?.Invoke(true);
+                if (SpaceKeyPressed != null)
+                {
+                    SpaceKeyPressed.Invoke(true);
+                }
             }
             else if (rightButtonPressed)
             {
                 leftButtonPressed = false;
                 rightButtonPressed = false;
-                SpaceKeyPressed?.Invoke(false);
+                if (SpaceKeyPressed != null)
+                {
+                    SpaceKeyPressed.Invoke(false);
+                }
             }
         }
     }
@@ -156,10 +181,25 @@ public class UIManager : MonoBehaviour
         motivation_label.text = "Moral: " + motivation.ToString();
         supply_label.text = "Erzak: " + supply.ToString();
         rebellion_bar.value = rebellion;
-        if (population_preview_label != null) population_preview_label.text = "";
-        if (supply_preview_label != null) supply_preview_label.text = "";
-        if (motivation_preview_label != null) motivation_preview_label.text = "";
-        if (rebellion_preview_label != null) rebellion_preview_label.text = "";
+        if (population_preview_label != null)
+        {
+            population_preview_label.text = "";
+        }
+
+        if (supply_preview_label != null)
+        {
+            supply_preview_label.text = "";
+        }
+
+        if (motivation_preview_label != null)
+        {
+            motivation_preview_label.text = "";
+        }
+
+        if (rebellion_preview_label != null)
+        {
+            rebellion_preview_label.text = "";
+        }
     }
 
     private void SetCardFromEvent(EventCard card)
@@ -196,7 +236,7 @@ public class UIManager : MonoBehaviour
                 StopCoroutine(resultCoroutine);
             }
             resultCoroutine = StartCoroutine(WinMessage());
-            SetResButton(true);
+            restart_button.SetActive(true);
         }
         else if (result == ResourceManager.GameResult.Lost)
         {
@@ -210,7 +250,7 @@ public class UIManager : MonoBehaviour
                 StopCoroutine(resultCoroutine);
             }
             resultCoroutine = StartCoroutine(LoseMessage());
-            SetResButton(true);
+            restart_button.SetActive(true);
         }
     }
 
@@ -218,14 +258,28 @@ public class UIManager : MonoBehaviour
 
     public void LockButtons()
     {
-        if (leftButton != null) leftButton.interactable = false;
-        if (rightButton != null) rightButton.interactable = false;
+        if (leftButton != null)
+        {
+            leftButton.interactable = false;
+        }
+
+        if (rightButton != null)
+        {
+            rightButton.interactable = false;
+        }
     }
 
     public void UnlockButtons()
     {
-        if (leftButton != null) leftButton.interactable = true;
-        if (rightButton != null) rightButton.interactable = true;
+        if (leftButton != null)
+        {
+            leftButton.interactable = true;
+        }
+
+        if (rightButton != null)
+        {
+            rightButton.interactable = true;
+        }
     }
 
     public void disableButtons()
@@ -254,25 +308,25 @@ public class UIManager : MonoBehaviour
     public IEnumerator SetCard(EventCard currentEvent)
     {
         LockButtons();
+
         if (sadFolk.transform.localPosition.x != 10f)
-    {
-        
-        yield return StartCoroutine(sadFolkWalk(10f));
-        
-    }
-    if (angryFolk.transform.localPosition.x != 10f)
-    {
-        yield return StartCoroutine(angryFolkWalk(10f));
-        
-    }
+        {
+            yield return StartCoroutine(sadFolkWalk(10f));
+        }
+
+        if (angryFolk.transform.localPosition.x != 10f)
+        {
+            yield return StartCoroutine(angryFolkWalk(10f));
+        }
 
         ResetCharacterPositions();
         chatBubble.text = "";
+        LeaderTalking(false);
         disableButtons();
         HidePreviewStats();
         
         tenet.StopTalking();
-        
+
         if (currentEvent.messenger == EventCard.messageSource.tenet)
         {
             chatBubbleBG.rectTransform.localScale = new Vector3(1, 1, 1); // Flip the chat bubble background for tenet
@@ -288,12 +342,11 @@ public class UIManager : MonoBehaviour
             }
             else if (currentEvent.emotion == EventCard.messageEmotion.sad)
             {
-                
                 yield return StartCoroutine(sadFolkWalk(7f));
                 sadFolk.StartTalking();
             }
         }
-       
+
         StringBuilder storyBuilder = new StringBuilder(currentEvent.story.Length);
         foreach (char c in currentEvent.story)
         {
@@ -302,7 +355,7 @@ public class UIManager : MonoBehaviour
             yield return textWait;
         }
 
-        if(currentEvent.messenger == EventCard.messageSource.tenet)
+        if (currentEvent.messenger == EventCard.messageSource.tenet)
         {
             tenet.StopTalking();
         }
@@ -321,13 +374,11 @@ public class UIManager : MonoBehaviour
         rButtonText.text = currentEvent.rButtonText;
         activateButtons();
         UnlockButtons();
-        GameManager.Instance?.UnlockChoiceButtons();
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.UnlockChoiceButtons();
+        }
         cardCoroutine = null;
-    }
-
-    public bool isObjectHere(GameObject obj, Vector3 targetPosition, float threshold)
-    {
-        return (obj.transform.localPosition - targetPosition).sqrMagnitude <= threshold * threshold;
     }
 
     public void ResetCharacterPositions()
@@ -355,6 +406,7 @@ public class UIManager : MonoBehaviour
     {
         angryFolk.transform.localScale = new Vector3(-0.263f, angryFolk.transform.localScale.y, 0.263f); 
     }
+
 
     
     
@@ -404,7 +456,17 @@ public class UIManager : MonoBehaviour
     sadFolk.StopWalking();
 }
 
-    
+    public void LeaderTalking(bool isTalking)
+    {
+        if (isTalking)
+        {
+            leader.StartTalking();
+        }
+        else
+        {
+            leader.StopTalking();
+        }
+    }
 
     public IEnumerator WinMessage()
     {
@@ -440,19 +502,6 @@ public class UIManager : MonoBehaviour
     }
 
 
-    public void SetResButton(bool state)
-    {
-        if (state)
-        {
-            restart_button.SetActive(true);
-        }
-        else
-        {
-            restart_button.SetActive(false);
-        }
-    }
-
-    
     public void UIReset()
     {
         if (cardCoroutine != null)
@@ -472,19 +521,28 @@ public class UIManager : MonoBehaviour
         tenet.StopTalking();
         angryFolk.StopTalking();
         sadFolk.StopTalking();
-        SetResButton(false);
+        LeaderTalking(false);
+        restart_button.SetActive(false);
     }
 
 
     public void OnHoverL()
     {
-        if (currentEvent == null) return;
+        if (currentEvent == null)
+        {
+            return;
+        }
+
         ShowPreviewStats(currentEvent.l_population, currentEvent.l_supply, currentEvent.l_motivation, currentEvent.l_rebellion);
     }
 
     public void OnHoverR()
     {
-        if (currentEvent == null) return;
+        if (currentEvent == null)
+        {
+            return;
+        }
+
         ShowPreviewStats(currentEvent.r_population, currentEvent.r_supply, currentEvent.r_motivation, currentEvent.r_rebellion);
     }
 
@@ -506,20 +564,40 @@ public class UIManager : MonoBehaviour
 
     private void SetPreviewStat(TextMeshProUGUI previewLabel, int change)
     {
-        if (previewLabel == null)
+        if (previewLabel != null)
         {
-            return;
+            if (change != 0)
+            {
+                previewLabel.text = "*";
+            }
+            else
+            {
+                previewLabel.text = "";
+            }
         }
-
-        previewLabel.text = change != 0 ? "*" : "";
     }
 
     private void ClearPreviewStats()
     {
-        if (population_preview_label != null) population_preview_label.text = "";
-        if (supply_preview_label != null) supply_preview_label.text = "";
-        if (motivation_preview_label != null) motivation_preview_label.text = "";
-        if (rebellion_preview_label != null) rebellion_preview_label.text = "";
+        if (population_preview_label != null)
+        {
+            population_preview_label.text = "";
+        }
+
+        if (supply_preview_label != null)
+        {
+            supply_preview_label.text = "";
+        }
+
+        if (motivation_preview_label != null)
+        {
+            motivation_preview_label.text = "";
+        }
+
+        if (rebellion_preview_label != null)
+        {
+            rebellion_preview_label.text = "";
+        }
     }
 
     public void HidePreviewStats()
